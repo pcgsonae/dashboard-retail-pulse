@@ -17,6 +17,14 @@ st.set_page_config(page_title = 'Retail Pulse',
                    layout = 'wide',
                    initial_sidebar_state= 'auto')
 
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+          'August', 'September', 'October', 'November', 'December']
+
+def ytd_text(monthly):
+  # Month names are written here so that they do not depend on the server language
+  last = monthly['Date'].max()
+  return f'Year to Date considering available information until {MONTHS[last.month-1]} {last.year}.'
+
 selected = option_menu(
   menu_title=None,
   options=["Retail Sales Turnover", "Inflation (HICP)"],
@@ -209,7 +217,7 @@ if selected == 'Retail Sales Turnover':
     with right:
       st.subheader(f'Measurement: {indic_bt}')
     if freq in ['Annual']:
-      st.info('Year to Date considering available information until October 2026.')
+      st.info(ytd_text(retail_m))
     #KPIs
     st.markdown('---')
     # auxiliar dates for header
@@ -444,7 +452,7 @@ if selected == 'Retail Sales Turnover':
     with right_column:
       st.subheader(f'Measurement: {indic_bt}')
     if freq in ['Annual']:
-      st.info('Year to Date considering available information until October 2026.')
+      st.info(ytd_text(retail_m))
     #KPIs
     st.markdown('---')
     # auxiliar dates for header
@@ -684,7 +692,7 @@ if selected == 'Retail Sales Turnover':
     with right_column:
       st.subheader(f'Frequency: {freq}')
     if freq in ['Annual']:
-      st.info('Year to Date considering available information until October 2026.')
+      st.info(ytd_text(retail_m))
     #KPIs
     st.markdown('---')
     # auxiliar dates for header
@@ -1340,7 +1348,7 @@ if selected == 'Inflation (HICP)':
       with right:
         st.subheader(f'Unit: {UNIT}')
       if freq in ['Annual']:
-        st.info('Year to Date considering available information until October 2026.')
+        st.info(ytd_text(hicp_m))
       #KPIs
       st.markdown('---')
       # auxiliar dates for header
@@ -1504,7 +1512,7 @@ if selected == 'Inflation (HICP)':
       with right_column:
         st.subheader(f'Unit: {UNIT}')
       if freq in ['Annual']:
-        st.info('Year to Date considering available information until October 2026.')
+        st.info(ytd_text(hicp_m))
       #KPIs
       st.markdown('---')
       # auxiliar dates for header
